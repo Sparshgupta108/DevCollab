@@ -9,6 +9,10 @@ const genAIPromise = import('@google/genai').then(({ GoogleGenAI }) => {
 });
 
 async function generateContent(code) {
+  if (!process.env.GOOGLE_GEMINI_KEY) {
+    throw new Error('GOOGLE_GEMINI_KEY is not configured.');
+  }
+
   const genAI = await genAIPromise;
 
   const prompt = `
