@@ -74,3 +74,5 @@ Never commit a real `.env` file, Gemini API key, `node_modules`, or build output
 
 ## Current limitation
 The language selector is currently a frontend control; the review API currently receives code text only.
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Sparshgupta108/DevCollab)
