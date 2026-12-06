@@ -3,19 +3,21 @@
 DevCollab is an AI-powered code review tool that helps developers understand code, spot potential issues, and get practical improvement suggestions.
 
 ## Features
-- AI-powered code review using Google Gemini
-- Concise, beginner-friendly feedback
-- React interface with language selector
+- AI-powered code review with Google Gemini
+- Beginner-friendly review feedback
+- React + Vite interface
 - Copy code and review output
-- Responsive dark UI
+- Single deployment URL for frontend and API
 
 ## Tech Stack
 - Frontend: React, Vite, CSS
 - Backend: Node.js, Express
-- AI: Google Gemini API (`@google/genai`)
+- AI: Google Gemini API using `@google/genai`
 
 ## Project Structure
-`Backend/` contains the Express API and Gemini integration. `Frontend/` contains the React + Vite application.
+- `Frontend/` — React + Vite application
+- `Backend/` — Express API and Gemini integration
+- `render.yaml` — one-service Render deployment blueprint
 
 ## Run Locally
 
@@ -24,12 +26,14 @@ DevCollab is an AI-powered code review tool that helps developers understand cod
 cd Backend
 npm install
 ```
-Create `Backend/.env` using `.env.example` and set your Gemini key:
+
+Create `Backend/.env` with:
 ```env
 GOOGLE_GEMINI_KEY=your_gemini_api_key_here
 PORT=3000
 ```
-Start:
+
+Start the backend:
 ```bash
 npm start
 ```
@@ -41,39 +45,32 @@ cd Frontend
 npm install
 npm run dev
 ```
-Open the Vite URL shown in the terminal, usually `http://localhost:5173`.
 
-## Deployment
+For local development, configure `VITE_API_URL=http://localhost:3000` in `Frontend/.env.local`.
 
-### Backend — Render
-Create a new **Web Service** from this repository and use:
-- Root Directory: `Backend`
-- Build Command: `npm install`
-- Start Command: `npm start`
-- Environment Variable: `GOOGLE_GEMINI_KEY` = your Gemini API key (keep it secret)
+## Deploy
 
-Render supplies the `PORT` environment variable automatically.
+Use the **Deploy to Render** link below. Render creates one Node.js web service that builds the Vite frontend and serves it from Express, so the app and API share one public URL.
 
-### Frontend — Vercel
-Import this same repository as a separate Vercel project and use:
-- Root Directory: `Frontend`
-- Framework Preset: Vite
-- Build Command: `npm run build`
-- Output Directory: `dist`
-- Environment Variable: `VITE_API_URL` = your deployed Render backend URL (no trailing slash)
+Render Blueprint configuration:
+- Build: `npm install --prefix Backend && npm install --prefix Frontend && npm run build --prefix Frontend`
+- Start: `npm start --prefix Backend`
+- Secret: `GOOGLE_GEMINI_KEY` (enter it in Render; do not commit it)
 
-Redeploy the frontend after adding or changing `VITE_API_URL`.
+After Render finishes deploying, open the `onrender.com` URL shown in the Render dashboard.
 
 ## API
 `POST /ai/get-review`
 
-Request JSON:
+Request body:
 ```json
 { "code": "function add(a, b) { return a + b; }" }
 ```
 
+Health check: `GET /health`
+
 ## Security
-Never commit a real `.env` file or API key. Configure `GOOGLE_GEMINI_KEY` as a secret environment variable on your backend hosting provider. Dependencies, build folders, and local environment files are excluded via `.gitignore`.
+Never commit a real `.env` file, Gemini API key, `node_modules`, or build output. The repository uses `.gitignore` to exclude local environment files and generated dependencies.
 
 ## Current limitation
-The language selector is currently a frontend control; the backend review service receives the code text only.
+The language selector is currently a frontend control; the review API currently receives code text only.
