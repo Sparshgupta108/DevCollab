@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: devcollab-ai-reviewer-sparsh
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install --prefix Backend && npm install --prefix Frontend && npm run build --prefix Frontend
+    startCommand: npm start --prefix Backend
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: GOOGLE_GEMINI_KEY
+        sync: false
