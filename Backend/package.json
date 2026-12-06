@@ -7,6 +7,9 @@
     "start": "node server.js",
     "dev": "node server.js"
   },
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "type": "commonjs",
   "dependencies": {
     "@google/genai": "^3.7.0",
