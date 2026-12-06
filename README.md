@@ -43,7 +43,26 @@ npm run dev
 ```
 Open the Vite URL shown in the terminal, usually `http://localhost:5173`.
 
-For deployment, set `VITE_API_URL` in the frontend hosting environment to the backend base URL (without a trailing slash).
+## Deployment
+
+### Backend — Render
+Create a new **Web Service** from this repository and use:
+- Root Directory: `Backend`
+- Build Command: `npm install`
+- Start Command: `npm start`
+- Environment Variable: `GOOGLE_GEMINI_KEY` = your Gemini API key (keep it secret)
+
+Render supplies the `PORT` environment variable automatically.
+
+### Frontend — Vercel
+Import this same repository as a separate Vercel project and use:
+- Root Directory: `Frontend`
+- Framework Preset: Vite
+- Build Command: `npm run build`
+- Output Directory: `dist`
+- Environment Variable: `VITE_API_URL` = your deployed Render backend URL (no trailing slash)
+
+Redeploy the frontend after adding or changing `VITE_API_URL`.
 
 ## API
 `POST /ai/get-review`
@@ -54,7 +73,7 @@ Request JSON:
 ```
 
 ## Security
-Never commit a real `.env` file or API key. Configure `GOOGLE_GEMINI_KEY` as a secret environment variable on your backend hosting provider. Dependencies and build folders are excluded via `.gitignore`.
+Never commit a real `.env` file or API key. Configure `GOOGLE_GEMINI_KEY` as a secret environment variable on your backend hosting provider. Dependencies, build folders, and local environment files are excluded via `.gitignore`.
 
 ## Current limitation
-The language selector is currently a frontend control; the backend review endpoint receives the code text only.
+The language selector is currently a frontend control; the backend review service receives the code text only.
