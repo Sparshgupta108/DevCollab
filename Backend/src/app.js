@@ -13,7 +13,7 @@ app.get('/health', (req, res) => {
   res.status(200).json({
     status: 'ok',
     service: 'DevCollab API',
-    geminiKeyConfigured: Boolean(process.env.GOOGLE_GEMINI_KEY)
+    groqKeyConfigured: Boolean(process.env.GROQ_API_KEY)
   });
 });
 
