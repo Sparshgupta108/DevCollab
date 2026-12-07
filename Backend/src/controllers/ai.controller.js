@@ -11,28 +11,39 @@ module.exports.getReview = async (req, res) => {
     const response = await aiService(code);
     return res.send(response);
   } catch (error) {
-    // Keep full technical details in Render logs, but never expose secret values.
-    console.error('Code review error:', error);
+    // Full details remain in Render logs. Do not log or return the API key.
+    console.error('Code review error:', {
+      name: error.name,
+      status: error.status,
+      code: error.code,
+      message: error.message,
+      details: error.errorDetails || error.details
+    });
 
+    const raw = String(error.message || '');
+    const combined = raw.toLowerCase();
     const status = Number(error.status || error.statusCode || error.code);
-    const message = String(error.message || '');
 
-    if (/GOOGLE_GEMINI_KEY is not configured/i.test(message)) {
+    if (/google_gemini_key is not configured/i.test(raw)) {
       return res.status(503).send('Gemini API key is missing. Add GOOGLE_GEMINI_KEY in Render Environment settings.');
     }
 
-    if (status === 400 || status === 401 || status === 403 || /api key not valid|invalid api key|permission denied/i.test(message)) {
-      return res.status(502).send('Gemini rejected the API key or request. Check that GOOGLE_GEMINI_KEY is valid and Gemini API access is enabled for its Google AI Studio project.');
+    if (/api key not valid|api_key_invalid|access_token_type_unsupported|unauthenticated/i.test(combined)) {
+      return res.status(502).send('Google rejected this API key. Create or copy a Gemini API key from Google AI Studio, then update GOOGLE_GEMINI_KEY in Render. Paste the raw key without quotes or spaces.');
     }
 
-    if (status === 404 || /model.*not found|not supported for generatecontent/i.test(message)) {
-      return res.status(502).send('The selected Gemini model is unavailable for this API key. Check the model access in Google AI Studio.');
+    if (/api_key_service_blocked|requests to this api.*blocked|permission_denied|project has been denied access/i.test(combined) || status === 403) {
+      return res.status(502).send('This key or Google Cloud project is not permitted to call Gemini. In Google Cloud Credentials, restrict the key to Gemini API (generativelanguage.googleapis.com). Remove website/referrer restrictions because the request comes from Render.');
     }
 
-    if (status === 429 || /quota|rate limit|resource exhausted/i.test(message)) {
-      return res.status(429).send('Gemini API quota or rate limit reached. Check API usage and billing in Google AI Studio.');
+    if (/model.*not found|not supported for generatecontent/i.test(combined) || status === 404) {
+      return res.status(502).send('Gemini model is unavailable for this request. Check model access for this Google AI Studio project.');
     }
 
-    return res.status(502).send('Gemini request failed. Open Render > Events/Logs and check the Code review error entry for details.');
+    if (/quota|rate limit|resource exhausted/i.test(combined) || status === 429) {
+      return res.status(429).send('Gemini API quota or rate limit reached. Check API usage and limits in Google AI Studio.');
+    }
+
+    return res.status(502).send('Gemini request failed. Open Render > Logs and inspect the latest "Code review error" entry.');
   }
 };
