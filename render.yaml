@@ -12,3 +12,16 @@ services:
         value: 22.16.0
       - key: GOOGLE_GEMINI_KEY
         sync: false
+  - type: web
+    name: devcollab-ai-reviewer-oregon
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm install --prefix Backend && npm install --prefix Frontend && npm run build --prefix Frontend
+    startCommand: npm start --prefix Backend
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: GOOGLE_GEMINI_KEY
+        sync: false
