@@ -3,7 +3,7 @@
 DevCollab is an AI-powered code review tool that helps developers understand code, spot potential issues, and get practical improvement suggestions.
 
 ## Features
-- AI-powered code review with Google Gemini
+- AI-powered code review with Groq
 - Beginner-friendly review feedback
 - React + Vite interface
 - Copy code and review output
@@ -12,7 +12,7 @@ DevCollab is an AI-powered code review tool that helps developers understand cod
 ## Tech Stack
 - Frontend: React, Vite, CSS
 - Backend: Node.js, Express
-- AI: Google Gemini API using `@google/genai`
+- AI: Groq API using Groq Chat Completions API
 
 ## Project Structure
 - `Frontend/` — React + Vite application
@@ -29,7 +29,7 @@ npm install
 
 Create `Backend/.env` with:
 ```env
-GOOGLE_GEMINI_KEY=your_gemini_api_key_here
+GROQ_API_KEY=your_gemini_api_key_here
 PORT=3000
 ```
 
@@ -55,7 +55,7 @@ Use the **Deploy to Render** link below. Render creates one Node.js web service 
 Render Blueprint configuration:
 - Build: `npm install --prefix Backend && npm install --prefix Frontend && npm run build --prefix Frontend`
 - Start: `npm start --prefix Backend`
-- Secret: `GOOGLE_GEMINI_KEY` (enter it in Render; do not commit it)
+- Secret: `GROQ_API_KEY` (enter it in Render; do not commit it)
 
 After Render finishes deploying, open the `onrender.com` URL shown in the Render dashboard.
 
@@ -70,7 +70,7 @@ Request body:
 Health check: `GET /health`
 
 ## Security
-Never commit a real `.env` file, Gemini API key, `node_modules`, or build output. The repository uses `.gitignore` to exclude local environment files and generated dependencies.
+Never commit a real `.env` file, Groq API key, `node_modules`, or build output. The repository uses `.gitignore` to exclude local environment files and generated dependencies.
 
 ## Current limitation
 The language selector is currently a frontend control; the review API currently receives code text only.
